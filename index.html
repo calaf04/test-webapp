@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Test WebApp</title>
+</head>
+<body style="font-family:arial,sans-serif; padding:20px;">
+  <h1>✅ WebApp открыт!</h1>
+  <p id="info">Проверь консоль, если хочешь. Это простая тестовая страница.</p>
+
+  <button id="check">Проверить Telegram.WebApp</button>
+
+  <script>
+    document.getElementById('check').addEventListener('click', () => {
+      const exists = !!(window.Telegram && window.Telegram.WebApp);
+      alert('window.Telegram.WebApp присутствует: ' + exists);
+      if (exists) {
+        try {
+          const data = {
+            initData: !!window.Telegram.WebApp.initData,
+            version: window.Telegram.WebApp?.version || 'unknown'
+          };
+          console.log('Telegram.WebApp:', data);
+        } catch(e) { console.log(e); }
+      }
+    });
+    console.log('test page loaded');
+  </script>
+</body>
+</html>
